@@ -52,7 +52,7 @@
 
         /* Custom scrollbar for food list */
         .custom-scrollbar::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
             background: #f1f1f1;
@@ -93,185 +93,186 @@
         }
     </style>
 </head>
-<body class="text-gray-800">
+<body class="text-gray-800 text-sm">
 
-    <div id="app" class="relative min-h-screen flex flex-col items-center justify-center p-4">
+    <div id="app" class="relative min-h-screen flex flex-col items-center justify-center p-2">
 
         <!-- ==================== START SCREEN ==================== -->
-        <div id="start-screen" class="w-full max-w-lg glass-panel p-8 rounded-3xl shadow-2xl transition-all duration-500">
-            <div class="text-center mb-8">
-                <div class="text-6xl mb-4 animate-float">🥗</div>
-                <h1 class="text-4xl font-bold text-green-600 mb-2">Nutrition Kitchen</h1>
-                <p class="text-gray-500">มาเป็นเชฟโภชนาการมือโปรกันเถอะ!</p>
+        <!-- Compacted size: max-w-sm, p-5 -->
+        <div id="start-screen" class="w-full max-w-sm glass-panel p-5 rounded-3xl shadow-2xl transition-all duration-500">
+            <div class="text-center mb-4">
+                <div class="text-5xl mb-2 animate-float">🥗</div>
+                <h1 class="text-2xl font-bold text-green-600 mb-1">Nutrition Kitchen</h1>
+                <p class="text-gray-500 text-xs">มาเป็นเชฟโภชนาการมือโปรกันเถอะ!</p>
             </div>
 
-            <div class="space-y-6">
+            <div class="space-y-4">
                 <!-- Name Input -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อเชฟ (Player Name)</label>
-                    <input type="text" id="player-name" placeholder="ใส่ชื่อของคุณ..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all">
+                    <label class="block text-xs font-medium text-gray-700 mb-1">ชื่อเชฟ (Player Name)</label>
+                    <input type="text" id="player-name" placeholder="ใส่ชื่อของคุณ..." class="w-full px-3 py-2 text-sm rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all">
                 </div>
 
                 <!-- Gender Selection -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">เพศ (Gender)</label>
-                    <div class="grid grid-cols-3 gap-3">
-                        <button type="button" onclick="selectGender('male')" class="gender-btn px-4 py-2 rounded-lg border-2 border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-500 transition-all" data-value="male">ชาย</button>
-                        <button type="button" onclick="selectGender('female')" class="gender-btn px-4 py-2 rounded-lg border-2 border-gray-200 text-gray-500 hover:border-pink-400 hover:text-pink-500 transition-all" data-value="female">หญิง</button>
-                        <button type="button" onclick="selectGender('na')" class="gender-btn px-4 py-2 rounded-lg border-2 border-green-400 bg-green-50 text-green-600 font-bold transition-all" data-value="na">ไม่ระบุ</button>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">เพศ (Gender)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectGender('male')" class="gender-btn px-2 py-1.5 text-xs rounded-lg border-2 border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-500 transition-all" data-value="male">ชาย</button>
+                        <button type="button" onclick="selectGender('female')" class="gender-btn px-2 py-1.5 text-xs rounded-lg border-2 border-gray-200 text-gray-500 hover:border-pink-400 hover:text-pink-500 transition-all" data-value="female">หญิง</button>
+                        <button type="button" onclick="selectGender('na')" class="gender-btn px-2 py-1.5 text-xs rounded-lg border-2 border-green-400 bg-green-50 text-green-600 font-bold transition-all" data-value="na">ไม่ระบุ</button>
                     </div>
                 </div>
 
                 <!-- Difficulty Selection -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">ระดับความยาก (Difficulty)</label>
-                    <div class="grid grid-cols-3 gap-3">
-                        <button type="button" onclick="selectDifficulty('easy')" class="diff-btn px-4 py-3 rounded-xl border-2 border-green-500 bg-green-50 text-green-700 font-bold shadow-sm transition-all" data-value="easy">
-                            ง่าย
-                            <span class="block text-xs font-normal opacity-75">±20% Err</span>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">ระดับความยาก (Difficulty)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectDifficulty('easy')" class="diff-btn px-2 py-2 rounded-xl border-2 border-green-500 bg-green-50 text-green-700 font-bold shadow-sm transition-all" data-value="easy">
+                            <span class="text-xs">ง่าย</span>
+                            <span class="block text-[10px] font-normal opacity-75">±20%</span>
                         </button>
-                        <button type="button" onclick="selectDifficulty('medium')" class="diff-btn px-4 py-3 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-yellow-400 hover:bg-yellow-50 transition-all" data-value="medium">
-                            ปานกลาง
-                            <span class="block text-xs font-normal opacity-75">±15% Err</span>
+                        <button type="button" onclick="selectDifficulty('medium')" class="diff-btn px-2 py-2 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-yellow-400 hover:bg-yellow-50 transition-all" data-value="medium">
+                            <span class="text-xs">ปานกลาง</span>
+                            <span class="block text-[10px] font-normal opacity-75">±15%</span>
                         </button>
-                        <button type="button" onclick="selectDifficulty('hard')" class="diff-btn px-4 py-3 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-red-400 hover:bg-red-50 transition-all" data-value="hard">
-                            ยาก
-                            <span class="block text-xs font-normal opacity-75">±10% Err</span>
+                        <button type="button" onclick="selectDifficulty('hard')" class="diff-btn px-2 py-2 rounded-xl border-2 border-gray-200 text-gray-500 hover:border-red-400 hover:bg-red-50 transition-all" data-value="hard">
+                            <span class="text-xs">ยาก</span>
+                            <span class="block text-[10px] font-normal opacity-75">±10%</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Start Button -->
-                <button onclick="startGame()" class="w-full py-4 mt-4 bg-gradient-to-r from-emerald-500 to-lime-500 hover:from-emerald-600 hover:to-lime-600 text-white font-bold text-xl rounded-2xl shadow-lg transform active:scale-95 transition-all">
+                <button onclick="startGame()" class="w-full py-2 mt-2 bg-gradient-to-r from-emerald-500 to-lime-500 hover:from-emerald-600 hover:to-lime-600 text-white font-bold text-lg rounded-xl shadow-lg transform active:scale-95 transition-all">
                     เริ่มเล่นเกม 🚀
                 </button>
             </div>
         </div>
 
         <!-- ==================== GAME SCREEN ==================== -->
-        <div id="game-screen" class="hidden w-full max-w-6xl h-[95vh] flex flex-col gap-3">
+        <div id="game-screen" class="hidden w-full max-w-6xl h-[98vh] flex flex-col gap-2">
             
-            <!-- HUD Header -->
-            <div class="glass-panel p-3 rounded-2xl shadow-md flex justify-between items-center flex-wrap gap-2 shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-xl">👨‍🍳</div>
+            <!-- HUD Header (Compacted) -->
+            <div class="glass-panel py-1 px-3 rounded-xl shadow-md flex justify-between items-center flex-wrap gap-2 shrink-0">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-lg">👨‍🍳</div>
                     <div>
-                        <h2 id="hud-name" class="font-bold text-gray-800 leading-tight">Chef Name</h2>
-                        <div class="text-xs text-gray-500 flex gap-2">
-                            <span id="hud-difficulty" class="px-2 py-0.5 bg-gray-100 rounded-md">Easy</span>
-                            <span id="hud-orders" class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded-md">Order #1</span>
+                        <h2 id="hud-name" class="font-bold text-gray-800 text-sm leading-tight">Chef Name</h2>
+                        <div class="text-[10px] text-gray-500 flex gap-2">
+                            <span id="hud-difficulty" class="px-1.5 py-0.5 bg-gray-100 rounded">Easy</span>
+                            <span id="hud-orders" class="px-1.5 py-0.5 bg-blue-50 text-blue-600 rounded">Order #1</span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
                     <div class="text-center">
-                        <div class="text-xs text-gray-500">คะแนน (Score)</div>
-                        <div id="hud-score" class="text-2xl font-bold text-green-600 leading-none">0</div>
+                        <div class="text-[10px] text-gray-500">คะแนน</div>
+                        <div id="hud-score" class="text-xl font-bold text-green-600 leading-none">0</div>
                     </div>
-                    <button onclick="toggleHelp()" class="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors" title="วิธีเล่น">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <button onclick="toggleHelp()" class="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 transition-colors" title="วิธีเล่น">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </button>
                 </div>
             </div>
 
-            <!-- Customer Order Panel (Moved to TOP) -->
-            <div class="glass-panel p-4 rounded-2xl shadow-lg border-l-8 border-yellow-400 shrink-0">
+            <!-- Customer Order Panel (Moved to TOP & Compacted) -->
+            <div class="glass-panel py-2 px-3 rounded-xl shadow-md border-l-4 border-yellow-400 shrink-0">
                 <!-- Header: Name & Timer -->
-                <div class="flex justify-between items-start mb-3">
-                    <div class="flex items-start gap-3">
-                        <div class="text-3xl animate-bounce">🙋‍♂️</div>
+                <div class="flex justify-between items-center mb-1">
+                    <div class="flex items-center gap-2">
+                        <div class="text-2xl animate-bounce">🙋‍♂️</div>
                         <div>
-                            <p class="text-xs text-gray-500 font-medium">ลูกค้าสั่งเมนู (Menu):</p>
-                            <h3 id="order-menu-name" class="text-xl font-bold text-green-700 leading-tight">...</h3>
+                            <p class="text-[10px] text-gray-500 font-medium leading-none">ลูกค้าสั่งเมนู:</p>
+                            <h3 id="order-menu-name" class="text-lg font-bold text-green-700 leading-tight">...</h3>
                         </div>
                     </div>
                     
-                    <div id="timer-container" class="bg-gray-100 rounded-xl px-3 py-1 flex items-center justify-center gap-2 transition-colors duration-300 shrink-0 shadow-sm">
-                        <span class="text-xl">⏰</span>
-                        <span id="timer-display" class="text-xl font-mono font-bold text-gray-700">60</span>
-                        <span class="text-xs text-gray-500">วินาที</span>
+                    <div id="timer-container" class="bg-gray-100 rounded-lg px-2 py-0.5 flex items-center justify-center gap-1 transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="text-lg">⏰</span>
+                        <span id="timer-display" class="text-lg font-mono font-bold text-gray-700">60</span>
+                        <span class="text-[10px] text-gray-500">วิ</span>
                     </div>
                 </div>
 
-                <!-- Nutrients Bars -->
-                <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Nutrients Bars (Compacted) -->
+                <div class="w-full grid grid-cols-3 gap-2">
                         <!-- Protein -->
-                        <div class="bg-red-50 px-3 py-2 rounded-xl border border-red-100">
-                            <div class="flex justify-between items-center mb-1 text-sm">
-                                <span class="font-bold text-red-600">🥩 โปรตีน (P)</span>
-                                <span class="text-xs text-gray-500"><span id="current-p">0</span> / <span id="target-p" class="font-bold text-gray-800">0 g</span></span>
+                        <div class="bg-red-50 px-2 py-1 rounded-lg border border-red-100">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-red-600 text-[10px] sm:text-xs">🥩 โปรตีน</span>
+                                <span class="text-[10px] text-gray-500"><span id="current-p">0</span>/<span id="target-p" class="font-bold text-gray-800">0</span></span>
                             </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div id="bar-p" class="bg-red-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mt-0.5">
+                                <div id="bar-p" class="bg-red-500 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
                         <!-- Carbs -->
-                        <div class="bg-amber-50 px-3 py-2 rounded-xl border border-amber-100">
-                            <div class="flex justify-between items-center mb-1 text-sm">
-                                <span class="font-bold text-amber-600">🍚 คาร์บ (C)</span>
-                                <span class="text-xs text-gray-500"><span id="current-c">0</span> / <span id="target-c" class="font-bold text-gray-800">0 g</span></span>
+                        <div class="bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-amber-600 text-[10px] sm:text-xs">🍚 คาร์บ</span>
+                                <span class="text-[10px] text-gray-500"><span id="current-c">0</span>/<span id="target-c" class="font-bold text-gray-800">0</span></span>
                             </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div id="bar-c" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mt-0.5">
+                                <div id="bar-c" class="bg-amber-500 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
                         <!-- Fat -->
-                        <div class="bg-yellow-50 px-3 py-2 rounded-xl border border-yellow-100">
-                            <div class="flex justify-between items-center mb-1 text-sm">
-                                <span class="font-bold text-yellow-600">🧀 ไขมัน (F)</span>
-                                <span class="text-xs text-gray-500"><span id="current-f">0</span> / <span id="target-f" class="font-bold text-gray-800">0 g</span></span>
+                        <div class="bg-yellow-50 px-2 py-1 rounded-lg border border-yellow-100">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-yellow-600 text-[10px] sm:text-xs">🧀 ไขมัน</span>
+                                <span class="text-[10px] text-gray-500"><span id="current-f">0</span>/<span id="target-f" class="font-bold text-gray-800">0</span></span>
                             </div>
-                            <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div id="bar-f" class="bg-yellow-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mt-0.5">
+                                <div id="bar-f" class="bg-yellow-500 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
                 </div>
             </div>
 
             <!-- Main Content Grid -->
-            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden min-h-0">
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 overflow-hidden min-h-0">
                 
                 <!-- Left Column: Plate Summary -->
                 <div class="lg:col-span-4 flex flex-col h-full overflow-hidden">
-                    <div class="glass-panel p-4 rounded-2xl shadow-lg flex-1 flex flex-col h-full overflow-hidden">
-                        <div class="flex justify-between items-center mb-4 shrink-0">
-                            <h3 class="text-lg font-bold text-gray-800">🍽️ ในจานอาหาร</h3>
-                            <button onclick="clearPlate()" class="text-xs text-red-500 hover:text-red-700 underline">ล้างจาน</button>
+                    <div class="glass-panel p-3 rounded-xl shadow-lg flex-1 flex flex-col h-full overflow-hidden">
+                        <div class="flex justify-between items-center mb-2 shrink-0">
+                            <h3 class="text-base font-bold text-gray-800">🍽️ ในจานอาหาร</h3>
+                            <button onclick="clearPlate()" class="text-[10px] text-red-500 hover:text-red-700 underline">ล้างจาน</button>
                         </div>
                         
                         <!-- Plate Items List -->
-                        <div id="plate-list" class="flex-1 overflow-y-auto custom-scrollbar space-y-2 mb-4 pr-1 min-h-[100px]">
+                        <div id="plate-list" class="flex-1 overflow-y-auto custom-scrollbar space-y-1.5 mb-2 pr-1 min-h-[100px]">
                             <!-- Items will be injected here -->
-                            <div class="text-center text-gray-400 text-sm mt-8">ยังไม่ได้เลือกอาหาร...</div>
+                            <div class="text-center text-gray-400 text-xs mt-8">ยังไม่ได้เลือกอาหาร...</div>
                         </div>
 
                         <!-- Serve Button -->
-                        <button onclick="checkOrder()" class="shrink-0 w-full py-3 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white font-bold rounded-xl shadow-lg transform active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <button onclick="checkOrder()" class="shrink-0 w-full py-2.5 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white font-bold rounded-xl shadow-lg transform active:scale-95 transition-all flex items-center justify-center gap-2 text-sm">
                             <span>✅</span> ส่งจานให้ลูกค้า
                         </button>
                     </div>
                 </div>
 
                 <!-- Right Column: Kitchen / Food Selection -->
-                <div class="lg:col-span-8 glass-panel p-4 rounded-2xl shadow-lg flex flex-col h-full overflow-hidden">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2 shrink-0">🍳 ห้องครัว (Kitchen)</h3>
+                <div class="lg:col-span-8 glass-panel p-3 rounded-xl shadow-lg flex flex-col h-full overflow-hidden">
+                    <h3 class="text-base font-bold text-gray-800 mb-2 shrink-0">🍳 ห้องครัว (Kitchen)</h3>
                     
                     <!-- Filters -->
-                    <div class="flex gap-2 mb-3 overflow-x-auto pb-2 custom-scrollbar shrink-0">
-                        <button onclick="filterFoods('all')" class="filter-btn active px-3 py-1 bg-green-100 text-green-700 border border-green-200 rounded-full text-xs font-medium whitespace-nowrap transition-colors">ทั้งหมด</button>
-                        <button onclick="filterFoods('โปรตีน')" class="filter-btn px-3 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-xs whitespace-nowrap hover:bg-gray-50 transition-colors">โปรตีน</button>
-                        <button onclick="filterFoods('คาร์โบไฮเดรต')" class="filter-btn px-3 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-xs whitespace-nowrap hover:bg-gray-50 transition-colors">คาร์โบไฮเดรต</button>
-                        <button onclick="filterFoods('ไขมันผสม')" class="filter-btn px-3 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-xs whitespace-nowrap hover:bg-gray-50 transition-colors">ไขมันผสม</button>
-                        <button onclick="filterFoods('ผัก/ผลไม้')" class="filter-btn px-3 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-xs whitespace-nowrap hover:bg-gray-50 transition-colors">ผัก/ผลไม้</button>
-                        <button onclick="filterFoods('ของหวาน')" class="filter-btn px-3 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-xs whitespace-nowrap hover:bg-gray-50 transition-colors">ของหวาน</button>
-                        <button onclick="filterFoods('เครื่องดื่ม')" class="filter-btn px-3 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-xs whitespace-nowrap hover:bg-gray-50 transition-colors">เครื่องดื่ม</button>
+                    <div class="flex gap-1.5 mb-2 overflow-x-auto pb-1 custom-scrollbar shrink-0">
+                        <button onclick="filterFoods('all')" class="filter-btn active px-2.5 py-1 bg-green-100 text-green-700 border border-green-200 rounded-full text-[10px] font-medium whitespace-nowrap transition-colors">ทั้งหมด</button>
+                        <button onclick="filterFoods('โปรตีน')" class="filter-btn px-2.5 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-[10px] whitespace-nowrap hover:bg-gray-50 transition-colors">โปรตีน</button>
+                        <button onclick="filterFoods('คาร์โบไฮเดรต')" class="filter-btn px-2.5 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-[10px] whitespace-nowrap hover:bg-gray-50 transition-colors">คาร์โบไฮเดรต</button>
+                        <button onclick="filterFoods('ไขมันผสม')" class="filter-btn px-2.5 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-[10px] whitespace-nowrap hover:bg-gray-50 transition-colors">ไขมันผสม</button>
+                        <button onclick="filterFoods('ผัก/ผลไม้')" class="filter-btn px-2.5 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-[10px] whitespace-nowrap hover:bg-gray-50 transition-colors">ผัก/ผลไม้</button>
+                        <button onclick="filterFoods('ของหวาน')" class="filter-btn px-2.5 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-[10px] whitespace-nowrap hover:bg-gray-50 transition-colors">ของหวาน</button>
+                        <button onclick="filterFoods('เครื่องดื่ม')" class="filter-btn px-2.5 py-1 bg-white border border-gray-200 text-gray-600 rounded-full text-[10px] whitespace-nowrap hover:bg-gray-50 transition-colors">เครื่องดื่ม</button>
                     </div>
 
                     <!-- Food Grid -->
-                    <div id="food-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 overflow-y-auto custom-scrollbar pb-2 content-start">
+                    <div id="food-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 overflow-y-auto custom-scrollbar pb-1 content-start">
                         <!-- Food Cards Injected via JS -->
                     </div>
                 </div>
@@ -483,7 +484,7 @@
             display.innerText = state.timeLeft;
             
             // Reset classes
-            container.className = "bg-gray-100 rounded-xl px-3 py-1 flex items-center justify-center gap-2 transition-colors duration-300 shrink-0 shadow-sm";
+            container.className = "bg-gray-100 rounded-lg px-2 py-0.5 flex items-center justify-center gap-1 transition-colors duration-300 shrink-0 shadow-sm";
             
             if (state.timeLeft > 20) {
                 // Normal
@@ -528,9 +529,9 @@
             
             // Update UI
             document.getElementById('order-menu-name').innerText = menuName;
-            document.getElementById('target-p').innerText = `${targetP} g`;
-            document.getElementById('target-c').innerText = `${targetC} g`;
-            document.getElementById('target-f').innerText = `${targetF} g`;
+            document.getElementById('target-p').innerText = `${targetP}`;
+            document.getElementById('target-c').innerText = `${targetC}`;
+            document.getElementById('target-f').innerText = `${targetF}`;
             
             document.getElementById('hud-orders').innerText = `Order #${state.orderCount}`;
             
@@ -562,21 +563,21 @@
             
             filteredFoods.forEach(food => {
                 const el = document.createElement('div');
-                el.className = "bg-white p-3 rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-green-300 transition-all cursor-pointer group";
+                el.className = "bg-white p-2 rounded-lg border border-gray-100 shadow-sm hover:shadow-md hover:border-green-300 transition-all cursor-pointer group";
                 el.onclick = () => addToPlate(food);
                 
                 el.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <div class="text-3xl group-hover:scale-110 transition-transform">${food.icon}</div>
-                        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider truncate">${food.cat}</div>
+                    <div class="flex justify-between items-start mb-1">
+                        <div class="text-2xl group-hover:scale-110 transition-transform">${food.icon}</div>
+                        <div class="text-[9px] font-bold text-gray-400 uppercase tracking-wider truncate">${food.cat}</div>
                     </div>
-                    <h4 class="font-bold text-gray-800 text-sm mb-1 truncate">${food.name}</h4>
-                    <div class="flex flex-wrap gap-1 text-[10px] text-gray-500">
+                    <h4 class="font-bold text-gray-800 text-xs mb-1 truncate">${food.name}</h4>
+                    <div class="flex flex-wrap gap-0.5 text-[9px] text-gray-500">
                         <span class="bg-red-50 text-red-600 px-1 rounded">P:${food.p}</span>
                         <span class="bg-amber-50 text-amber-600 px-1 rounded">C:${food.c}</span>
                         <span class="bg-yellow-50 text-yellow-600 px-1 rounded">F:${food.f}</span>
                     </div>
-                    <button class="mt-2 w-full py-1 bg-gray-50 text-green-600 text-xs font-bold rounded hover:bg-green-500 hover:text-white transition-colors">
+                    <button class="mt-1 w-full py-0.5 bg-gray-50 text-green-600 text-[10px] font-bold rounded hover:bg-green-500 hover:text-white transition-colors">
                         + เพิ่ม
                     </button>
                 `;
@@ -610,8 +611,8 @@
             const list = document.getElementById('plate-list');
             
             if (state.plate.length === 0) {
-                list.innerHTML = `<div class="text-center text-gray-400 text-sm mt-8 flex flex-col items-center gap-2">
-                    <span class="text-2xl opacity-50">🍽️</span>
+                list.innerHTML = `<div class="text-center text-gray-400 text-xs mt-8 flex flex-col items-center gap-1">
+                    <span class="text-xl opacity-50">🍽️</span>
                     <span>จานว่างเปล่า...<br>เลือกอาหารจากครัวได้เลย!</span>
                 </div>`;
                 return;
@@ -620,16 +621,16 @@
             list.innerHTML = "";
             state.plate.forEach((food, idx) => {
                 const el = document.createElement('div');
-                el.className = "flex items-center justify-between bg-white p-2 rounded-lg border border-gray-100 shadow-sm animate-pop-in";
+                el.className = "flex items-center justify-between bg-white p-1.5 rounded-lg border border-gray-100 shadow-sm animate-pop-in";
                 el.innerHTML = `
                     <div class="flex items-center gap-2 overflow-hidden">
-                        <span class="text-xl flex-shrink-0">${food.icon}</span>
+                        <span class="text-lg flex-shrink-0">${food.icon}</span>
                         <div class="min-w-0">
-                            <div class="text-sm font-bold text-gray-700 truncate">${food.name}</div>
-                            <div class="text-[10px] text-gray-400">P:${food.p} C:${food.c} F:${food.f}</div>
+                            <div class="text-xs font-bold text-gray-700 truncate">${food.name}</div>
+                            <div class="text-[9px] text-gray-400">P:${food.p} C:${food.c} F:${food.f}</div>
                         </div>
                     </div>
-                    <button onclick="removeFromPlate(${idx})" class="w-6 h-6 rounded-full bg-red-50 text-red-500 flex-shrink-0 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">✕</button>
+                    <button onclick="removeFromPlate(${idx})" class="w-5 h-5 rounded-full bg-red-50 text-red-500 flex-shrink-0 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all text-xs">✕</button>
                 `;
                 list.appendChild(el);
             });
@@ -667,9 +668,9 @@
                     elBar.classList.add('bg-green-500'); // Good
                 } else {
                     // Default colors
-                     if(type === 'p') elBar.className = "h-2 rounded-full transition-all duration-500 bg-red-500";
-                     if(type === 'c') elBar.className = "h-2 rounded-full transition-all duration-500 bg-amber-500";
-                     if(type === 'f') elBar.className = "h-2 rounded-full transition-all duration-500 bg-yellow-500";
+                     if(type === 'p') elBar.className = "h-1.5 rounded-full transition-all duration-500 bg-red-500";
+                     if(type === 'c') elBar.className = "h-1.5 rounded-full transition-all duration-500 bg-amber-500";
+                     if(type === 'f') elBar.className = "h-1.5 rounded-full transition-all duration-500 bg-yellow-500";
                 }
             };
 
